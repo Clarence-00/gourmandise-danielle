@@ -26,13 +26,14 @@ header{background:var(--wine);color:var(--champ)}
 
 .stats span{font-size:14px;color:var(--champ)}
 .collage{position:relative;width:min(100%,520px);margin-left:auto;aspect-ratio:1/1.02}
-.collage .fr{position:absolute;overflow:hidden;background:var(--noir);border:1px solid var(--champ)}
+.collage .fr{position:absolute;overflow:hidden;background:var(--noir);box-shadow:0 0 0 1.4px var(--champ)}
 .collage .big{left:0;top:0;width:64%;height:90%;border-radius:999px 999px 0 0;z-index:1}
-.collage .sq{right:0;bottom:0;width:47%;aspect-ratio:4/5;z-index:2;box-shadow:0 0 0 7px var(--wine),0 18px 40px rgba(0,0,0,.35)}
+.collage .sq{right:0;bottom:0;width:47%;aspect-ratio:4/5;z-index:2;box-shadow:0 0 0 1.4px var(--champ),0 0 0 8.4px var(--wine),0 18px 40px rgba(0,0,0,.35)}
 .collage .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.1s ease}
 .collage .fr img.on{opacity:1}
 .collage .fr img.top{z-index:2}
-.ccap span{display:block}.ccap{position:absolute;left:0;bottom:0;width:50%;padding-right:12px;font:italic 500 clamp(16px,1.7vw,20px)/1.25 "Cormorant Garamond",Georgia,serif;color:var(--champ);z-index:3;min-height:2.5em;transition:opacity .5s}
+.ccap{position:absolute;left:0;bottom:0;width:calc(53% - 14px);height:10%;padding-top:6px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;font:italic 500 clamp(15px,1.7vw,20px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--champ);z-index:3;transition:opacity .5s}
+.ccap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){.collage .fr img{transition:none}}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;gap:12px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
@@ -92,7 +93,7 @@ dialog::backdrop{background:rgba(20,6,10,.8)}
 .nav{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
 .nav button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
 .nav .x{background:var(--wine);color:var(--champ);border-color:var(--wine)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.wrap.hero{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}.collage{margin:6px auto 0}.lb{grid-template-columns:1fr}.strip,.strip img{max-height:60vh}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{font-size:19px}.card p{display:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.wrap.hero{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}.collage .big{height:87%}.ccap{height:13%}.collage{margin:6px auto 0}.lb{grid-template-columns:1fr}.strip,.strip img{max-height:60vh}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{font-size:19px}.card p{display:none}}
 @media(prefers-reduced-motion:reduce){.card,.ph img{transition:none}}
 </style>
 <meta name="description" content="Every cake by Gourmandise Danielle: homemade French pâtisserie, made from scratch. Bûches, entremets, tartes, pavlovas, macarons and custom cakes.">
@@ -158,7 +159,7 @@ CAKES.forEach(k=>k.fl=FLAV.filter(([,r])=>r.test(k.id+' '+k.n+' '+k.d)).map(([n]
 const flavs=FLAV.map(([n])=>n).filter(n=>CAKES.filter(k=>k.fl.includes(n)).length>=2);
 const cats=CATS.filter(c=>CAKES.some(k=>k.c===c)).concat([...new Set(CAKES.map(k=>k.c))].filter(c=>!CATS.includes(c)));
 /* Rotating collage: every cake except these and Gâteaux personnalisés. Two image layers per frame, the new photo fades in ON TOP of the old one, so a frame is never see-through. */
-const NOROT=new Set(['couronne-chocolat-noisette','gateau-pistache-fraises','gateau-pistache-framboise','gateau-chocolat-rosaces','gateau-chantilly-framboise-fleurs','mocha-berry-cake','chocolate-strawberry-birthday-cake','chocolat-framboise','gateau-pistache-mures','charlotte-paques','gateau-pattes-de-chien','buche-mangue-passion','entremet-chocolat-framboise','mini-entremets-mangue','chocolate-pecan-tart','tarte-tiramisu','tartelettes-citron-meringuees','tartelette-framboise-chantilly','tartelette-mousse-chocolat','tartelette-mangue-chantilly','tartelette-chocolat-framboise','tartelette-framboise','tartelette-mousse-fruits-rouges','tartelette-chocolat','domes-framboise','dome-chocolat-pistache','macarons-framboise']);
+const NOROT=new Set(['pavlova-fraises-mangue','couronne-mangue-framboise','entremet-framboise','gateau-paques-chocolat','couronne-chocolat-noisette','gateau-pistache-fraises','gateau-pistache-framboise','gateau-chocolat-rosaces','gateau-chantilly-framboise-fleurs','mocha-berry-cake','chocolate-strawberry-birthday-cake','chocolat-framboise','gateau-pistache-mures','charlotte-paques','gateau-pattes-de-chien','buche-mangue-passion','entremet-chocolat-framboise','mini-entremets-mangue','chocolate-pecan-tart','tarte-tiramisu','tartelettes-citron-meringuees','tartelette-framboise-chantilly','tartelette-mousse-chocolat','tartelette-mangue-chantilly','tartelette-chocolat-framboise','tartelette-framboise','tartelette-mousse-fruits-rouges','tartelette-chocolat','domes-framboise','dome-chocolat-pistache','macarons-framboise']);
 const START=['mangue-coco','buche-exotique'];
 /* Pairs: arch and square always from two different categories, and neither category repeats from the previous pair. */
 const nextPair=(()=>{const pool={};CAKES.filter(k=>k.c!=='Gâteaux personnalisés'&&!NOROT.has(k.id)).forEach(k=>(pool[k.c]=pool[k.c]||[]).push(k));
@@ -177,8 +178,10 @@ const nextPair=(()=>{const pool={};CAKES.filter(k=>k.c!=='Gâteaux personnalisé
    nx.alt=k.n;nx.classList.remove('on');nx.onload=null;
    if(nx.getAttribute('src')===k.p[0].f){go();return}
    nx.onload=()=>{(nx.decode?nx.decode():Promise.resolve()).catch(()=>{}).then(go)};nx.onerror=res;nx.src=k.p[0].f;});
-  const step=async()=>{const[a,b]=nextPair();
-   cap.style.opacity=0;await show(frames[0],a);cap.replaceChildren(...[a.n,b.n].map(s=>{const e=document.createElement('span');e.textContent=s;return e}));cap.style.opacity=1;await show(frames[1],b)};
+  const fitCap=()=>{cap.style.fontSize='';let fs=parseFloat(getComputedStyle(cap).fontSize);const over=()=>cap.scrollHeight>cap.clientHeight+1||[...cap.children].some(s=>s.scrollWidth>s.clientWidth+1);while(over()&&fs>10){fs-=.5;cap.style.fontSize=fs+'px'}};
+ addEventListener('resize',fitCap);
+ const step=async()=>{const[a,b]=nextPair();
+   cap.style.opacity=0;await show(frames[0],a);cap.replaceChildren(...[a.n,b.n].map(s=>{const e=document.createElement('span');e.textContent=s;return e}));fitCap();cap.style.opacity=1;await show(frames[1],b)};
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  step();if(!reduce)setInterval(()=>{if(!document.hidden)step()},5200);
 }
