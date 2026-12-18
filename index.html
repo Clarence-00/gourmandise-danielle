@@ -52,6 +52,7 @@ main{padding:28px 0 56px}
 .ph img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph img{transform:scale(1.09)}
 .flav{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none;align-items:center;flex:1 1 100%}
+.flav[hidden]{display:none}
 .flav span{flex:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-right:4px}
 .flav button{flex:none;min-height:34px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;border-radius:999px;font-size:14px}
 .flav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b1a1f}
@@ -201,9 +202,9 @@ const open=i=>{const k=CAKES[i];cur=list.indexOf(k);
   if(!dlg.open)dlg.showModal();};
 const step=d=>{if(!list.length)return;cur=(cur+d+list.length)%list.length;open(CAKES.indexOf(list[cur]))};
 const flavEl=document.getElementById('flav');
-const drawFlav=()=>{flavEl.innerHTML='<span>Flavour</span>'+flavs.map(n=>`<button data-f="${esc(n)}" aria-pressed="${n===fl}">${esc(n)}</button>`).join('')};
+const drawFlav=()=>{const av=flavs.filter(n=>CAKES.some(k=>(cat==='All'||k.c===cat)&&k.fl.includes(n)));if(fl&&!av.includes(fl))fl='';flavEl.hidden=!av.length;flavEl.innerHTML='<span>Flavour</span>'+av.map(n=>`<button data-f="${esc(n)}" aria-pressed="${n===fl}">${esc(n)}</button>`).join('')};
 flavEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl=fl===b.dataset.f?'':b.dataset.f;drawFlav();draw()});
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('gd-cat2',cat)}catch(_){};drawChips();draw()});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('gd-cat2',cat)}catch(_){};drawChips();drawFlav();draw()});
 document.getElementById('main').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
 document.getElementById('pv').onclick=()=>step(-1);document.getElementById('nx').onclick=()=>step(1);document.getElementById('cl').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
