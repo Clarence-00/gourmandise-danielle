@@ -103,6 +103,26 @@ dialog::backdrop{background:rgba(20,6,10,.8)}
 <meta property="og:url" content="https://gourmandisedanielle.com/"><meta property="og:image" content="https://gourmandisedanielle.com/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gourmandise Danielle: every cake, homemade French pâtisserie"><meta property="og:site_name" content="Gourmandise Danielle">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gourmandisedanielle.com/og-image.jpg?v=2">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- GoatCounter visitor stats (live site only): https://gourmandisedanielle.goatcounter.com -->
+<script data-goatcounter="https://gourmandisedanielle.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener('click',function(e){
+  var gc=window.goatcounter;if(!gc||!gc.count)return;
+  var t=e.target.closest&&e.target.closest('a,button');if(!t)return;
+  var ev=null,title=null;
+  if(t.classList.contains('card')){var h=t.querySelector('h3');title=h?h.textContent:'cake';ev='cake: '+title}
+  else if(t.dataset.c&&t.closest('#chips')){ev='tab: '+t.dataset.c}
+  else if(t.dataset.f){ev='flavour: '+t.dataset.f}
+  else if(t.id==='contactBtn'){ev='contact: opened'}
+  else if(t.href){var u=t.href;
+    if(u.indexOf('mailto:')===0)ev='contact: email';
+    else if(u.indexOf('tel:')===0)ev='contact: phone';
+    else if(/instagram\.com/.test(u))ev='link: Instagram';
+    else if(/tiktok\.com/.test(u))ev='link: TikTok';
+    else if(/youtube\.com/.test(u))ev='link: YouTube';}
+  if(ev)gc.count({path:ev,title:title||ev,event:true});
+},true);
+</script>
 </head>
 <body>
 <header><div class="wrap hero">
